@@ -2,7 +2,7 @@
 
 The target is [Theorem 1](paper.tex#L61) for the largest edge count of a six-chromatic graph on $n$ vertices whose chromatic number drops after deleting any edge. Isolated vertices are allowed. The maximum is zero when no such graph exists.
 
-[SevenTheorem.lean](formal/SevenTheorem.lean) proves the following **conditional** theorem in Lean 4.36.0, using the [four-clique proofs](FOUR.md) and [triangle theorem](formal/TriangleSign.lean). The four explicit inputs are numerical certificate checks.
+[SevenTheorem.lean](formal/SevenTheorem.lean) proves the following **conditional** theorem in Lean 4.36.0, using the [four-clique proofs](FOUR.md) and [triangle theorem](formal/TriangleSign.lean). The original interface takes four explicit numerical inputs. The [sign supplement](SIGN.md) discharges both group signs in Lean. Its [graph interface](formal/SignGraph.lean) therefore requires only the positive rational factorizations and the applicable seven-vertex integer inequality.
 
 $$
 \limsup_{n\to\infty} \frac{f_6(n)}{n^2}\le \frac{153}{500}.
@@ -16,7 +16,7 @@ All names below belong to `Erdos917.Critical`. The arguments of `paper_limsup` a
 
 | Premise | Meaning | External evidence |
 | --- | --- | --- |
-| `Row.B.Sound`, `Row.C.Sound` | Each sum of the two ordered bills is nonnegative for [valid shapes](formal/FourShape.lean). These are graph-independent group checks. | [Group enumeration](checks/flowBCcheck.cpp), [cost comparison](checks/trace_groups.py) and [row lookup checks](formal/check_rows.py). |
+| `Row.B.Sound`, `Row.C.Sound` | Each sum of the two ordered bills is nonnegative for [valid shapes](formal/FourShape.lean). Both are now proved by [Row.sound](formal/SignSound.lean). | [Group enumeration](checks/flowBCcheck.cpp), [cost comparison](checks/trace_groups.py) and [row lookup checks](formal/check_rows.py). |
 | `∀ i, (dataRaw i).HasLDL` | For each of 57 integer matrices, rational matrices and positive rational pivots reconstruct every entry. [SevenLDL](formal/SevenLDL.lean) proves the real quadratic form is nonnegative by a sum of squares. | [seven_finite.py](formal/seven_finite.py) checks all 17,836 entries from 886 positive pivots by exact rational arithmetic. |
 | `IntegerCheck dataRaw 153 500` | The [integer numerator](formal/SevenInteger.lean) satisfies the cross-multiplied bound on every admissible labelled Boolean edge word. | [alternate.py](checks/alternate.py) and [sums.cpp](checks/sums.cpp) test all 2,062,592 eligible labelled graphs. [check.py](checks/check.py) separately checks representatives of the 985 eligible orbits. |
 

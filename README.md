@@ -2,7 +2,7 @@
 
 **Javi Lopez · 24 December 2026**
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Exact certificate](checks/proof.json) · [Guide to each certificate term](CHECKING.md) · [Triangles](formal/TriangleBound.lean) · [Four-cliques](FOUR.md) · [Averaging](SECTION5.md) · [Checks](https://github.com/Javilop/erdos-917-six-critical/actions)
+[Paper](paper.pdf) · [TeX](paper.tex) · [Exact certificate](checks/proof.json) · [Guide to each certificate term](CHECKING.md) · [Triangles](formal/TriangleBound.lean) · [Four-cliques](FOUR.md) · [Group signs](SIGN.md) · [Averaging](SECTION5.md) · [Checks](https://github.com/Javilop/erdos-917-six-critical/actions)
 
 The [original question, part (ii)](https://www.erdosproblems.com/917) asks whether the largest edge count satisfies $f_6(n)\sim n^2/4$. We obtain
 
@@ -12,21 +12,22 @@ This is a partial result. The gap to $1/4$ remains open. The graph must have chr
 
 ## Where to start with the extended formal proof
 
-The final [Lean statement for Mathlib graphs](formal/SevenGraph.lean#L137) gives the bound above under four finite numerical hypotheses. The proof derives the asymptotic statements from the graph assumptions. The companion programs check the four finite inputs independently of the Lean kernel.
+The [final Lean statement for Mathlib graphs](formal/SignGraph.lean) gives this bound under two finite numerical hypotheses. The [group sign proofs](SIGN.md) discharge both rows of Lemma 8 in the kernel. The companion programs also check the numerical inputs independently.
 
 | Part of the argument | Proof and checks |
 | --- | --- |
 | Lemma 5 and Corollary 7 | [Typical cliques and the two negligible exceptions](formal/FourTypical.lean#L113) |
 | The two injections and the forcing step of Lemma 8 | [First injection](formal/FourSurplus.lean#L45), [second injection](formal/FourParents.lean#L153), [forced colours](formal/FourForce.lean#L87) and [the reductions to two group tables](FOUR.md) |
-| Section 5 | [Both sampling conventions](formal/SevenMeans.lean), [limiting argument](formal/SevenTheorem.lean#L38) and [the four numerical inputs](SECTION5.md) |
+| Both group signs of Lemma 8 | [Shape coverage and packed integer sums](SIGN.md), [kernel theorem for both rows](formal/SignSound.lean) and [the graph inequalities](formal/SignBound.lean) |
+| Section 5 | [Both sampling conventions](formal/SevenMeans.lean), [limiting argument](formal/SevenTheorem.lean#L38) and [the numerical inputs](SECTION5.md) |
 
-The two group signs, the rational factorizations of 57 matrices and the seven-vertex integer inequality enter the Lean proof as hypotheses. See [the certificate guide](CHECKING.md) for the comparison with the article. The exact maximum from the enumeration also gives a [slightly sharper coefficient](SECTION5.md) under the corresponding stronger integer inequality.
+The two remaining hypotheses are positive rational factorizations of 57 matrices and the seven-vertex integer inequality. See [the certificate guide](CHECKING.md) for the comparison with the article. The exact maximum from the enumeration also gives a [slightly sharper coefficient](SECTION5.md) under the corresponding stronger integer inequality.
 
 ## Guide for checking the proof
 
 * [Theorem 2](paper.tex#L105) is exact for every triangle. With the notation on page 1, any $U\subseteq Y_1$ and $W\subseteq Y_2$ miss at least $(2|U|-|X_1|)^+(2|W|-|X_2|)^+/4$ pairs. [Lemma 3](paper.tex#L117) applies the witness dimension method of [Cinna Davis](https://github.com/1337isnot1337/solved-conjectures/blob/8e733bbc3936d8374820cef069f4a1e4ca0ed49c/research/erdos-917-six-critical/PROOF.md). [Lemma 4](paper.tex#L158) uses an injection on the common neighbours of an internal edge, then sums level sets. The three available colours give the [full bound](paper.tex#L219) and [equation (4)](paper.tex#L273).
 * [Lemmas 5 and 6](paper.tex#L288) start with triangle removal and the first injection of [ToskElCalcetin](https://erdosproblemaday.com/submission/j5vwu9), whose six-vertex method gives $8/25$. A second injection uses three-cycles. A crucial point is that the same cycle is fixed for all vertices of a given label. Corollary 7 discards two configurations at negligible cost.
-* [Lemma 8](paper.tex#L451) groups the witnesses and controls the possible edges between groups. Check the forced colours, including the particular deletion for a special index. In the surplus estimate, the first injection may be chosen separately for each vertex and forced index. [The C++ check](checks/flowBCcheck.cpp) establishes the final numerical claim of the lemma.
+* [Lemma 8](paper.tex#L451) groups the witnesses and controls the possible edges between groups. Check the forced colours, including the particular deletion for a special index. In the surplus estimate, the first injection may be chosen separately for each vertex and forced index. [The C++ check](checks/flowBCcheck.cpp) and [the Lean proof](formal/SignSound.lean) establish the final numerical claim of the lemma independently.
 * [Sections 4 and 5](paper.pdf#page=8) combine these inequalities. Every block compares two extensions of the same root graph. The lookup indices are signed, and zero means the zero vector. Root and extension codes use lexicographic pairs. The graph words in the first verifier use increasing second endpoint, then increasing first endpoint.
 * The edge term is $e(H)/42$ for a sample of seven vertices. Its expectation is $e(G)/(n(n-1))$. All the other terms have nonnegative lower limiting expectation, and the two discarded configurations have probability tending to zero.
 
@@ -80,9 +81,10 @@ lake build TriangleAudit FourAudit
 bash check.sh
 bash check-four.sh
 bash check-seven.sh
+bash check-sign.sh
 ```
 
-The checks include fresh kernel replays of `TriangleBound`, `FourBound` and `SevenGraph` with their dependencies. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. Rejection of an altered statement tests the match to the intended statement. It does not show the altered statement is false.
+The checks include fresh kernel replays of `TriangleBound`, `FourBound`, `SevenGraph` and `SignGraph` with their dependencies. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. Rejection of an altered statement tests the match to the intended statement. It does not show the altered statement is false.
 
 The [four-clique guide](FOUR.md) lists the new reduction steps and their controls. The [Section 5 guide](SECTION5.md) documents how the certificate data are regenerated and checked against the original JSON, and how the limit follows from the numerical premises.
 

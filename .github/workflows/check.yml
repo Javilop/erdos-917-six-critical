@@ -86,3 +86,28 @@ jobs:
           name: lean-supplement-logs
           path: formal/logs/*.txt
           if-no-files-found: warn
+  signs:
+    name: Kernel sign certificates and the two-premise graph bounds
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      LEAN_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: sha256sum --check SHA256SUMS
+      - run: bash formal/ci/install-lean.sh
+      - working-directory: formal
+        run: |
+          set -euo pipefail
+          lean --version | grep -F 'version 4.36.0'
+          lake exe cache get $(awk '$1 == "public" && $2 == "import" && $3 ~ /^Mathlib\./ {print $3}; $1 == "import" && $2 ~ /^Mathlib\./ {print $2}' *.lean | sort -u)
+          mkdir -p logs
+          bash check-sign.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: lean-sign-logs
+          path: formal/logs/sign-*.txt
+          if-no-files-found: warn
