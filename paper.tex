@@ -1,0 +1,846 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{teal}{HTML}{006862}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={An upper bound of 0.306 for six-critical graphs},pdfauthor={Javi Lopez}}
+\newcommand{\repo}{https://github.com/Javilop/erdos-917-six-critical}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H OS\enspace 917 (ii)\quad / \quad GRAPH COLOURING}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Edges in six-critical graphs}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Javi Lopez\qquad\href{\repo}{\color{teal}Paper, source and checks on GitHub}}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\ep}[1]{\href{https://erdosproblemaday.com/submission/#1}{\texttt{#1}}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\allowdisplaybreaks[1]
+\begin{document}
+
+{\noindent\LARGE\bfseries\color{ink}An upper bound of 0.306 for six-critical graphs\par}
+\smallskip
+{\noindent\large\color{teal}Missing edges at triangles and witnesses at four-cliques\par}
+\medskip
+{\noindent Javi Lopez\hfill 24 December 2026\par}
+\medskip\hrule
+\begin{abstract}
+Let $G$ be a six-chromatic graph on $n$ vertices in which deleting
+any edge lowers the chromatic number. We show that
+$e(G)\le(153/500+o(1))n^2$. Two local results lead to this
+bound. At each triangle, we bound the number of missing edges
+between two prescribed vertex sets, with coefficient $1/4$ and no
+error term. At almost every four-clique, a second family of
+witnesses allows us to collect vertices into bounded groups and
+control the edges between groups. A seven-vertex inequality combines
+the estimates. The finite computations use exact arithmetic.
+This improves the upper bound $8/25$ of ToskElCalcetin. The
+conjectured global coefficient $1/4$ remains open.
+\end{abstract}
+
+\section{The edge problem}
+
+All graphs are finite, simple and undirected. Call $G$
+\emph{six-critical} when $\chi(G)=6$ and $\chi(G-e)<6$ for each
+edge $e$. Isolated vertices are allowed. Write $f_6(n)$ for the
+largest possible edge count at order $n$, with value zero if
+there is no such graph. Erd\H os asked whether
+$f_6(n)\sim n^2/4$ \cite{Bloom}. Joining two odd cycles of nearly
+equal orders and adding an isolated vertex when necessary gives
+the lower bound. Indeed, the cycles require three colours each,
+with disjoint palettes. Deleting a cycle edge saves a colour.
+After deleting a cross edge, one can give its ends a shared colour
+and use two separate pairs of colours on the remaining paths.
+
+\begin{theorem}\label{thm:main}
+For six-critical graphs,
+$\displaystyle\limsup_{n\to\infty} f_6(n)/n^2\le 153/500=0.306$.
+\end{theorem}
+
+For background on critical graphs see Luo, Ma and Yang \cite{LMY}.
+The convention requiring every proper subgraph to be five-colourable
+is equivalent here after removing isolated vertices. The same
+upper bound applies under either convention.
+The results for chromatic numbers at least nine in \cite{Nistal}
+leave the case of six colours separate.
+
+We build on the six-vertex proof of the bound $8/25$ by
+ToskElCalcetin \cite{Tosk}, which followed the bounds $1/3$
+and $1953232/5868501$ in \cite{old}. Its main ingredients are a
+common-neighbour argument at four-cliques, a missing-edge estimate
+at triangles and positive quadratic forms on small induced graphs.
+We use this framework, including the first witness count.
+At triangles the dimension argument of Davis \cite{Davis} works
+even when the two sets have internal edges. Controlling those edges
+by another injection and summing over level sets gives a stronger
+estimate. At four-cliques we use cyclic choices of pivots and
+exploit the colours forced by this second injection.
+The new seven-vertex certificate is given in full in \cite{data}.
+
+\paragraph{Notation.}
+For each edge $xy$ fix a proper five-colouring of $G-xy$.
+It gives $x,y$ a common colour, which we call $0$. Each endpoint
+has a neighbour of every other colour, called a \emph{witness}
+for that colour, since otherwise we could recolour the endpoint.
+For an ordered clique $K=(v_1,\ldots,v_r)$ and $w\notin K$, set
+\[
+ S(w)=\{i: wv_i\notin E(G)\},\qquad
+ X_i=\{w\notin K:i\in S(w)\},\qquad
+ Y_i=\{w\notin K:S(w)=\{i\}\}.
+\]
+Thus $Y_i\subseteq X_i$. We write $N(B)=\bigcup_{x\in B}N(x)$,
+$M(U,W)$ for the number of nonedges in $U\times W$ for disjoint
+sets, and $z^+=\max(z,0)$.
+
+\section{A finite inequality at every triangle}\label{sec:tri}
+
+Fix a triangle $v_1v_2v_3$. In this section put $h_i=|X_i|$.
+
+\begin{theorem}\label{thm:quarter}
+For every $U\subseteq Y_1$ and $W\subseteq Y_2$,
+\begin{equation}\label{eq:quarter}
+ 4M(U,W)\ge (2|U|-h_1)^+(2|W|-h_2)^+.
+\end{equation}
+\end{theorem}
+
+For $U=Y_1$, $W=Y_2$, Lemma C of \cite{Tosk} gives the
+coefficient $49/400$ in place of $1/4$ with an additive loss
+of $3n/2$ in the bound on $M$. Keeping $h_1,h_2$ fixed as we
+shrink the sets will be useful.
+
+\begin{lemma}\label{lem:rank}
+For $S\subseteq Y_1$ and $B\subseteq Y_2$ we have
+\[
+ M(S,B)\ge (|S|-|N(S)\cap X_1|)^+(|B|-|N(B)\cap X_2|)^+.
+\]
+\end{lemma}
+\begin{proof}
+We give a nullspace version of the witness argument of
+Davis \cite{Davis}. Put $P_w=N(w)\cap S$ for $w\in N(S)\cap X_1$
+and $Q_z=N(z)\cap B$ for $z\in N(B)\cap X_2$. Consider rational
+matrices on $S\times B$ whose columns sum to zero on every $P_w$
+and whose rows sum to zero on every $Q_z$. First take each row in
+the space satisfying the $Q_z$ conditions. Its dimension $d$ is
+at least $(|B|-|N(B)\cap X_2|)^+$. Requiring the sum of rows
+on a given $P_w$ to vanish costs at most $d$ dimensions, as the
+sum is in this same space. Thus the matrix space has dimension
+at least the product in the statement.
+
+We show that its restriction to nonedges is injective. Let
+$H$ be a matrix in the space supported on edges. For any edge
+$xy\in S\times B$ take the colouring after deleting $xy$.
+The triangle gets distinct colours $p,q,c$ in order, none of
+them $0$, as each triangle vertex sees $x$ or $y$. Denote the
+fifth colour by $a$. A witness $w$ for $x$ of colour $p$
+belongs to $N(S)\cap X_1$, since $x$ misses $v_1$ and $w$
+has the colour of $v_1$. Similarly $y$ has a witness $z$ of
+colour $q$ in $N(B)\cap X_2$.
+
+On $P_w$ and $Q_z$ only the colours $0,a$ are available, by
+adjacency to the witness and two triangle vertices. This works
+even if a witness itself belongs to $S$ or $B$ on its own side.
+On $P_w\times Q_z$ the function
+\[
+  (r,s)\longmapsto \ind_{\{\text{colour of }r=0\}}
+                -\ind_{\{\text{colour of }s=a\}}
+\]
+vanishes at each edge except $xy$, where it equals one. Its
+inner product with $H$ on this rectangle vanishes by the row
+and column conditions. Thus $H_{xy}=0$, giving the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:price}
+Let $U\subseteq Y_1$ and $B\subseteq Y_2$, with $B$ independent.
+For each independent set $A\subseteq U$,
+\begin{equation}\label{eq:half}
+ 4M(U,B)\ge (2|U|-h_1)^+(2|B|-h_2)^+ + 2M(A,B).
+\end{equation}
+\end{lemma}
+\begin{proof}
+It suffices to treat $2|U|>h_1$ and $d=2|B|-h_2>0$.
+Put $m_x=M(\{x\},B)$, $f_x=\min(1,m_x/d)$ and $t_x=1-f_x$
+for $x\in U$.
+
+\paragraph{Internal edges.}
+If $xz$ is an edge of $G[U]$ then $f_x+f_z\ge1$.
+Indeed, for each $y\in B$ adjacent to both $x,z$ take the
+colouring after deleting $v_1y$. Write $q,c$ for the colours
+of $v_2,v_3$. A witness $w$ adjacent to $y$ of colour $q$
+is in $X_2\setminus B$, since $y$ misses $v_2$ and $B$ is
+independent. The adjacent vertices $x,z$ see $y,v_2,v_3$ and
+must use the two remaining colours. No other common neighbour
+$y'\in B$ of $x,z$ can be adjacent to $w$, as it would see
+all five colours on $v_1,v_3,w,x,z$. The witnesses for different
+$y$ are therefore distinct. At most $h_2-|B|$ columns see both
+$x,z$, so $m_x+m_z\ge d$, as required.
+
+\paragraph{Level sets.}
+For each $S\subseteq U$ we have
+\[
+ \sum_{x\in S}t_x\le |N(S)\cap X_1|.
+\]
+To see this, take $S'=\{x\in S:t_x>0\}$. By independence,
+$|N(B)\cap X_2|\le h_2-|B|$. Apply Lemma~\ref{lem:rank} to
+$S',B$ and use $\sum_{x\in S}t_x=|S'|-M(S',B)/d$.
+
+For $x\in U$ and $w\in X_1$ define
+\[
+ p_x=\begin{cases}t_x&x\in A,\\ t_x^2&x\in U\setminus A,\end{cases}
+ \qquad
+ q_w=\begin{cases}
+ f_w^2&w\in A,\\ f_w&w\in U\setminus A,\\ 1&w\in X_1\setminus U .
+ \end{cases}
+\]
+Every edge $xw$ with these ends satisfies $p_x\le q_w$.
+For $w\in U$ use $t_x\le f_w$ and the fact that $x,w$ cannot
+both be in $A$. Applying the preceding bound to
+$\{x:p_x\ge s\}$, its right side is at most
+$|\{w\in X_1:q_w\ge s\}|$. Integrating over $0<s\le1$ gives
+\[
+ \sum_{x\in U} t_x p_x\le\sum_{w\in X_1}q_w.
+\]
+Equivalently one can sum the $d^2$ levels $s=j/d^2$,
+$1\le j\le d^2$. On $A$ the difference $t_xp_x-q_x$ equals
+$1-2f_x$. On $U\setminus A$ it equals $t_x^3-f_x\ge1-4f_x$,
+using $t^3-3t+2=(1-t)^2(t+2)$. The contribution on the right
+from $X_1\setminus U$ is $h_1-|U|$. We obtain
+\[
+ 2|U|-h_1\le 2\sum_{x\in A} f_x+4\sum_{x\in U\setminus A}f_x.
+\]
+Multiply by $d$ and use $df_x\le m_x$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:quarter}]
+Write $D_1=2|U|-h_1$, $D_2=2|W|-h_2$ and assume $D_1,D_2>0$.
+Take a colouring after deleting $v_1v_2$. Every vertex of $U\cup W$
+sees the common colour and the colour of $v_3$, so at most three
+colours are used. Denote the three independent classes on the two
+sides by $U_i,W_i$ with sizes $a_i,b_i$ for $i=1,2,3$, allowing
+empty classes. We have $M(U,W)\ge\sum_i a_i b_i$.
+Call a class large if its size exceeds half of $h_1$ on the row
+side or half of $h_2$ on the column side.
+
+\paragraph{No large classes.}
+Any two row classes together have size at least $D_1/2$, and the
+analogous bound for columns is $D_2/2$. Let $\alpha$ be a
+smallest row size. If $\alpha\ge D_1/4$ use $|W|\ge D_2$.
+Otherwise both other row sizes are at least $D_1/2-\alpha$, so
+\[
+ \sum_i a_ib_i\ge\alpha D_2+(D_1/2-2\alpha)D_2/2
+                =D_1D_2/4.
+\]
+
+\paragraph{A large column class.}
+By symmetry we may now suppose $B=W_j$ is large. Put
+$d_2=2|B|-h_2>0$ and $\alpha=a_j$. For any independent
+$A\subseteq U\setminus U_j$ apply Lemma~\ref{lem:price} on
+$U\setminus U_j,B$, then restore the $\alpha |B|$ missing
+pairs of colour $j$. Since $(D_1-2\alpha)^+\ge D_1-2\alpha$,
+\begin{equation}\label{eq:stripe}
+ 4M(U,B)\ge D_1d_2+2M(A,B)+2\alpha h_2.
+\end{equation}
+If there is no large row class, both other row sizes are at least
+$D_1/2-\alpha$. Use~\eqref{eq:stripe} with $A=\varnothing$ and
+count the same-colour pairs off $B$. Writing $b=|W|-|B|$ gives
+\[
+ 4M(U,W)\ge D_1d_2+2\alpha h_2+4(D_1/2-\alpha)b
+            = D_1D_2+2\alpha(h_2-2b)\ge D_1D_2 ,
+\]
+where $b\le h_2-|B|$.
+
+\paragraph{Large classes on both sides.}
+Let $A=U_i$ be large. If $i=j$, the missing rectangle $A\times B$
+suffices since $h_\ell\ge D_\ell$. Otherwise let
+$d_1=2|A|-h_1$, $\beta=b_i$ and let $z,w$ be the sizes of
+the remaining colour on the two sides. Add~\eqref{eq:stripe}
+and its transpose, subtract $4M(A,B)$ for the overlap and include
+the $zw$ missing pairs of the third colour off both classes. Then
+\begin{align*}
+ 4M(U,W)&\ge D_1d_2+D_2d_1+2\alpha h_2+2\beta h_1+4zw\\
+         &\ge D_1D_2+(D_1-2z)(D_2-2w)\ge D_1D_2 .
+\end{align*}
+Here $D_1=d_1+2\alpha+2z$ and $D_2=d_2+2\beta+2w$.
+\end{proof}
+
+We record an inequality without positive parts. Now take $U=Y_1$,
+$W=Y_2$, $D_i=2|Y_i|-h_i$. Then
+\begin{equation}\label{eq:signed}
+ 1024M(Y_1,Y_2)-256D_1D_2+
+       \big(8(D_1+D_2)-5(|Y_1|+|Y_2|)\big)^2\ge0 .
+\end{equation}
+For $D_1,D_2>0$ use Theorem~\ref{thm:quarter}. If $D_1D_2\le0$
+all three terms are nonnegative. When both $D_i$ are negative,
+the square is at least $64(D_1+D_2)^2\ge256D_1D_2$.
+
+\section{Witnesses at four vertices}\label{sec:four}
+
+Let $0<\eta<1$ be fixed. In this section the ambient graph is
+$6$-critical and $n$ is sufficiently large in terms of $\eta$.
+We explain the local configuration from \cite[Lemmas A and B]{Tosk}
+and then give a second injection and a weighted version.
+
+\begin{lemma}\label{lem:good}
+Except for $O(\eta n^4)$ ordered $4$-cliques $K=(v_1,v_2,v_3,v_4)$
+there exists a set $C$ containing $K$ of size at most $4\eta n+4$
+with the following properties. For each $j$, the set $N(v_j)\setminus C$
+has at least twenty members. For distinct $x,y$ in this set there is
+a common neighbour of $x,y$ outside $K$ adjacent also to the three
+other clique vertices.
+\end{lemma}
+
+\begin{proof}
+Fix an ordered triangle and let $B$ be its common neighbourhood.
+For each $v\in B$, form a maximal matching on $N(v)$, using as
+available pairs those $x,y$ whose only common neighbour in $B$
+is $v$. Orient the matched pairs arbitrarily. In a tripartite graph
+on $B$ and two copies of $V(G)$ insert the triangles $v x' y''$
+for the oriented matched pairs $xy$ at $v$.
+No edge is used twice, since $x,y$ determine $v$ and a matching is
+used for each $v$. There are no other triangles. Indeed $x'y''$
+in any triangle has its third vertex in $B$ adjacent in $G$ to
+both $x$ and $y$, so this is its prescribed third vertex.
+
+By the triangle removal lemma of Ruzsa and Szemer\'edi
+(see~\cite{Fox}), the number of these edge-disjoint triangles is
+$o(n^2)$ uniformly in the initial triangle. Thus for all but at
+most $\eta n$ choices of $v$ the endpoints of its matching number
+at most $\eta n$. Removing those endpoints suffices by maximality.
+Do this for each of the four positions, and add $K$ to the union
+of the exceptional sets. A second common neighbour in $B$ lies
+outside $K$. Finally discard cliques containing a vertex of degree
+at most $5\eta n+40$. Their number is at most
+$4n(5\eta n+40)^3=O(\eta^3 n^4)$.
+\end{proof}
+
+Call a clique satisfying Lemma~\ref{lem:good} good. For the rest
+of the section fix one and omit $C$ from the counts. Put
+\[
+  M_s=\{w\notin C: |S(w)|=s\},\qquad m_s=|M_s|,
+  \qquad Y_i'=Y_i\setminus C,\quad a_i=|Y_i'|.
+\]
+Say that $w$ touches $i$ if $i\in S(w)$ and $w$ has a neighbour
+in $Y_i'$. The incidence $(w,i)$ is rich if there are at least
+two such neighbours. Let $L_i$ count the rich incidences at $i$
+outside $C$ and put $L=\sum_i L_i$.
+
+\paragraph{Forced colours.}
+For $x\in N(v_j)\setminus C$, take a five-colouring after deleting
+$xv_j$ and call the common colour $0$. Denote the colours of
+$v_i$ for $i\ne j$ by $p_i$. Every other $y\in N(v_j)\setminus C$
+has one of the colours $p_i$ with $i\in S(y)$. Indeed the common
+neighbour in Lemma~\ref{lem:good} sees $x$ and all three other
+clique vertices, so it has the fifth colour. Thus $y$ sees both
+$0$ and the fifth colour, as well as the colours of the clique
+vertices adjacent to it. In particular members of $Y_i'$ for
+$i\ne j$, apart from $x$, have colour $p_i$.
+
+Take any $w$ outside $C$ with $|S(w)|<4$. Choose $j\notin S(w)$.
+For every index touched by $w$, pick one neighbour witnessing
+this. Take $x$ above distinct from $w$ and all the chosen neighbours.
+The colour of $w$ gives an index in $S(w)$ that it does not touch.
+In particular $M_0$ is empty, the $Y_i'$ are independent, and
+the numbers of touched indices per vertex on $M_1,M_2,M_3,M_4$
+are bounded by $0,1,2,4$ respectively.
+
+\begin{lemma}\label{lem:second}
+With
+\[
+  D=-m_1+m_2+2m_3+4m_4,\qquad
+  P=3D+m_3-m_2=-3m_1+2m_2+7m_3+12m_4
+\]
+we have $D\ge L-O(|C|)$ and $P\ge3L-O(|C|)$.
+\end{lemma}
+
+\begin{proof}
+For each $i$ fix $j\ne i$. For $x\in Y_i'$ take a colouring
+after deleting $xv_j$. A witness $w$ adjacent to $x$ of colour
+$p_i$ lies outside $K$, since the only clique vertex of that colour
+is $v_i$ and $x$ misses it. This $w$ misses $v_i$ and its only
+neighbour in $Y_i'$ is $x$. Therefore the $m_1$ choices give
+different touched incidences, disjoint from the rich ones. At
+most $4|C|$ choices involve a witness in $C$.
+
+Call a vertex in $M_2$ empty if it touches neither index, and write
+$E$ for the number of empty vertices. Write $\delta$ for the total
+number of indices by which the touched counts in $M_3,M_4$ fall
+short of their respective bounds $2,4$. Counting the incidences gives
+\begin{equation}\label{eq:payment}
+  E+\delta\le D-L+4|C|.
+\end{equation}
+
+Label each nonempty $x\in M_2$ by its unique untouched member
+$k\in S(x)$, and call the other member $i$. For a pivot $j$
+outside $\{i,k\}$ a deletion at $v_j$ forces $x$ to have colour
+$p_k$ whenever the other endpoint is distinct from $x$ and a
+chosen neighbour in $Y_i'$. In particular vertices of the same
+label are independent. Indeed two of their missing sets have union
+of size at most three, and we can use a common pivot, avoiding
+both vertices and their chosen neighbours.
+
+Here is the second injection. For each label $k$ choose a $3$-cycle
+$f_k$ on the other indices. For $x$ with label $k$ and touched
+index $i$, take $j=f_k(i)$ and delete $xv_j$. Choose a witness
+$w$ of colour $p_k$ adjacent to $x$. Again $w$ is outside $K$,
+it misses $v_k$, and now it does not touch $k$, since
+\emph{every} member of $Y_k'$ has colour $p_k$.
+
+For a fixed $k$ the chosen witnesses are distinct. If a second
+vertex $x'$ with label $k$ and touched index $i'$ chose the same
+$w$, we would need $i'=j$. Otherwise in the colouring for $x$,
+the vertex $x'$ would be forced to have colour $p_k$ by its
+neighbour in $Y_{i'}'$, impossible since $x'w$ is an edge.
+Reversing the roles gives $i=f_k(i')$, contradicting the cycle
+length.
+
+Outside $C$ such a witness cannot belong to $M_1$, since $x$ does
+not touch $k$. A nonempty member of $M_2$ missing and not touching
+$k$ has label $k$, hence cannot be adjacent to $x$. Counting
+available untouched incidences now gives
+\[
+  m_2-E\le2E+m_3+\delta+4|C|.
+\]
+Together with~\eqref{eq:payment} and $\delta\ge0$, this proves
+the lemma.
+\end{proof}
+
+Write $e_i=e(Y_i',X_i\setminus(Y_i\cup C))$. For any fixed
+nonnegative linear form $H$ in the $m_s$ and fixed $\lambda\ge0$,
+\begin{equation}\label{eq:rich}
+ H^2 P -3\sum_i(2\lambda H-\lambda^2 a_i)e_i
+       \ge -O\big((|C|+1)n^2\big).
+\end{equation}
+Indeed $e_i\le a_iL_i+n$, and when its coefficient in the sum is
+positive we use $a_i(2\lambda H-\lambda^2a_i)\le H^2$. The
+claim follows by Lemma~\ref{lem:second}. The same formula holds
+with $P$ replaced by $3D$.
+
+\begin{corollary}\label{cor:ban}
+There are $o(n^5)$ copies of $K_5$ and $o(n^7)$ copies of
+$K_2+C_5$, the join of an edge and a cycle of length five.
+\end{corollary}
+\begin{proof}
+For $K_5$ use any four of its vertices as anchors. For the join
+take the two universal vertices and consecutive cycle vertices
+as anchors. Outside $C$, the first configuration would require
+a vertex of $M_0$. In the second, the cycle vertex opposite the
+chosen cycle edge misses just its two endpoints and touches both
+indices via its cycle neighbours. Any additional edges to the
+anchors that would change these types produce a $K_5$ and can be
+discarded first. Thus either the anchor clique is exceptional or
+one remaining vertex belongs to $C$. Both cases have proportion
+$O(\eta)$ for large $n$. Let $\eta$ tend to zero.
+\end{proof}
+
+\subsection{Groups of witnesses}\label{sec:groups}
+
+Continue with the notation and the second injection in
+Lemma~\ref{lem:second}.
+
+For $1\le s\le t\le4$ let $q_{str}$ count the ordered pairs
+$(z,w)\in M_s\times M_t$ with $|S(z)\cap S(w)|=r$,
+and let $E_{str}$ count the adjacent pairs among them.
+In particular, when $s=t$ an edge is counted twice.
+Put $U=\sum_i e_i$, using the edge counts in~\eqref{eq:rich}.
+
+\begin{lemma}\label{lem:groups}
+For each of the two rows $B,C$ of the following tables,
+\begin{equation}\label{eq:groups}
+ \sum_{str} c_{str}q_{str}
+ \ \ge\ uU+\sum_{str} b_{str}E_{str}-O((|C|+1)n).
+\end{equation}
+The row name $C$ is independent of the exceptional set $C$.
+The first two tables give $c$. The third gives the nonzero
+$b$ and the remaining parameters.
+\[
+\begin{array}{c|rrrrrrrrr}
+str&110&111&120&121&130&131&141&220&221\\\hline
+ B&-84&-57&-420&-378&-120&-66&126&339&360\\
+ C&-732&-696&-1182&-1254&727&842&2751&936&1461
+\end{array}
+\]
+\[
+\begin{array}{c|rrrrrrrr}
+str&222&231&232&242&332&333&343&444\\\hline
+ B&225&1404&1122&1924&669&522&1466&732\\
+ C&864&5127&4608&6894&2251&1912&3918&1470
+\end{array}
+\]
+\[
+\begin{array}{c|rrrrrrrr|rrr}
+str&221&222&231&232&242&332&333&343&u&\lambda_2&\lambda_3\\\hline
+ B&150&60&324&324&324&156&162&312&324&324&324\\
+ C&705&216&1468&2014&2022&339&863&1266&2022&2022&1266
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+Call the nonempty vertices of $M_2$ parents, and all other
+vertices of $M_2\cup M_3\cup M_4$ centres. Group each parent
+with the centre it selected in the second injection. Include
+centres with no parents. Omit the $O(|C|)$ parents whose witnesses
+belong to $C$. Keep the original touches throughout.
+
+For a vertex $z$ of a group let $T(z)\subseteq S(z)$ be its
+touched indices. A centre with missing set $S$ and touched set
+$T$ has parents of distinct labels $k$ in some set $L\subseteq
+S\setminus T$. The parent with label $k$ touches one index
+$i(k)\ne k$ and has missing set $\{i(k),k\}$.
+
+\paragraph{Available colours.}
+For a pivot $j$ consider the five-colouring after deleting $xv_j$
+with $x\in N(v_j)\setminus C$. Avoid the group members and one
+chosen neighbour in $Y_i'$ for each of their touches at $i$.
+There are at most nine exclusions for a group, so two groups can
+be treated simultaneously. Say that a parent of label $k$ is
+forced to $k$ at every pivot outside its missing set. It indeed
+has colour $p_k$ in all such colourings, by the proof of
+Lemma~\ref{lem:second}. At a centre, for $j\notin S$ the available
+indices are contained in
+\[
+ R(j)=S\setminus\bigl(T\cup\{k\in L:i(k)\ne j\}\bigr).
+\]
+In particular $R(j)$ is nonempty. If $R(j)=\{k\}$, say that
+the centre is forced to $k$ at $j$. For any parent or centre $z$
+write $F(z)$ for the set of indices to which it is forced at
+some pivot.
+
+Two vertices in different groups cannot be adjacent if they
+are forced to the same index at a common pivot. We use two
+further exclusions. Call $k\in F(z)\cap L$ special at a centre
+$z$. If $z$ is forced to $k$ at $j$, then $i(k)=j$. In addition,
+$z$ receives colour $p_k$ at pivot $f_k(j)$ in the particular
+deletion used when the parent of label $k$ selected $z$. This
+deletion still respects all exclusions for any other group,
+since its endpoint outside $K$ is a parent of the present group,
+and hence belongs to no $Y_i'$. Consequently,
+\begin{itemize}
+\item A centre with special index $k$ cannot see a parent of
+label $k$ in another group. At least one of $j,f_k(j)$ lies
+outside that parent's missing set.
+\item Two centres with a common special index $k$ cannot be
+adjacent. If their corresponding pivots $j,j'$ coincide, use the
+common pivot. Otherwise $f_k(j)=j'$ or $f_k(j')=j$ since
+$f_k$ is a three-cycle. Use the particular deletion for one
+centre and the ordinary forcing rule for the other.
+\end{itemize}
+Call a pair forbidden if any of these three exclusions applies.
+
+\paragraph{Surplus contacts.}
+For each $i$ let $B_i$ consist of the remaining vertices touching
+$i$. The first injection in Lemma~\ref{lem:second}, with any
+fixed pivot $j\ne i$, uses at least $a_i-O(|C|)$ distinct vertices
+of $B_i$, each with a unique neighbour in $Y_i'$. Put
+$a_i'=\min(a_i,|B_i|)$ and $\tau_i=|B_i|-a_i'$.
+It follows that
+\[
+ U\le\sum_i a_i'\tau_i+O((|C|+1)n).
+\]
+Moreover, if $i\in F(z)$ then
+\begin{equation}\label{eq:surplus}
+ |N(z)\cap B_i|\le\tau_i+O(|C|+1).
+\end{equation}
+Indeed, use the first injection at a pivot forcing $z$ to $i$.
+For all but at most nine choices of $x\in Y_i'$,
+$z$ has the colour $p_i$ of the selected witness, so cannot
+be adjacent to it.
+
+Assign $a_i'$ vertices of $Y_i'$ bijectively to an arbitrary
+$a_i'$ of the touches at $i$, placing each in the group of the
+vertex that supplies the touch. For each of the remaining $\tau_i$
+touches at $i$, place a formal surplus symbol of index $i$ in
+that group. Each group consists of at most five vertices from
+$M_2\cup M_3\cup M_4$ and at most four additional vertices or
+symbols. Discarding the $O(|C|)$ unassigned vertices from $M_1$
+changes the quadratic counts by $O(|C|n)$.
+
+\paragraph{Bounding adjacent pairs.}
+Set $\lambda_4=0$. For a pair $(z,w)$ of vertices from
+$M_s,M_t$ in different groups with $2\le s\le t$, put
+\[
+ P(z,w)=\frac{\lambda_s|F(z)\cap T(w)|
+                    +\lambda_t|F(w)\cap T(z)|}{1+\mathbf1_{s=t}}.
+\]
+Write $R(z,w)=0$ for a forbidden pair and otherwise put
+$R(z,w)=(b_{str}-P(z,w))^+$ with $r=|S(z)\cap S(w)|$.
+For adjacent pairs we have $b_{str}\le P(z,w)+R(z,w)$.
+By~\eqref{eq:surplus} the sum of $P$ over all these adjacent
+pairs is at most
+\[
+ \sum_{s=2}^4\sum_{z\in M_s}\lambda_s\sum_{i\in F(z)}\tau_i
+      +O((|C|+1)n),
+\]
+where omitted vertices are ignored. The denominator accounts
+for both orientations when $s=t$.
+
+\paragraph{Finite check.}
+It remains to show that the sum of $c_{str}$ on cross-group
+pairs dominates the three bounds just obtained. For two groups,
+sum over ordered pairs with one entry in each group, in both
+directions, using the following rules.
+\begin{enumerate}
+\item For actual vertices of types $s\le t$, add $c_{str}$.
+If $s\ge2$ also subtract $R(z,w)$, regardless of adjacency.
+\item For $z\in Y_i'$ followed by a surplus symbol of index $i$,
+subtract $u$.
+\item For $z\in M_s$, $s\ge2$, followed by a surplus symbol
+of an index in $F(z)$, subtract $\lambda_s$.
+\end{enumerate}
+All other contributions are zero. The sum is nonnegative for
+each pair of groups, as checked by the accompanying program
+\texttt{flowBCcheck.cpp}. Pairs within one group have total
+cost $O(n)$ and are absorbed into the error in~\eqref{eq:groups}.
+
+For clarity, the complete enumeration takes $S$ of size at least
+two. Each $k\in S$ is unused, touched (only if $|S|>2$), or
+assigned a parent with one of the three choices of $i(k)\ne k$.
+Reject a group when any required $R(j)$ is empty. Finally, for
+each $i$, choose any number from zero to the number of touches at
+$i$ in the group as its count of surplus symbols of index $i$.
+This gives $6\,899$ groups. The integer check of all $23\,801\,550$
+unordered pairs with repetition gives $406$ zero sums for $B$
+and $423$ for $C$, all other sums positive. This proves the lemma.
+\end{proof}
+
+\section{The seven-vertex inequality}\label{sec:finite}
+
+Here we number the positions of an ordering $u=(u_0,\ldots,u_6)$
+of a graph $H$ from zero. The first three or four vertices in that
+order play the roles of $v_1,v_2,\ldots$ in the preceding sections.
+Each function below is zero if its specified root graph is absent.
+We define an integer $A(u)$ as a weighted sum of five functions
+and a sum of $57$ quadratic terms. We use $D=10^{14}$ as a common
+scale in this section.
+
+\paragraph{Four-clique terms.}
+For a row $I$ in $\{B,C\}$ of Lemma~\ref{lem:groups} and an
+integer $j$ define $F_{I,j}$ as follows. Require a four-clique
+on positions $0,1,2,3$ and put
+\[
+  s=|S(u_4)|,\quad t=|S(u_5)|,\quad
+  r=|S(u_4)\cap S(u_5)|.
+\]
+If $1\le s\le t$ and $|S(u_6)|=j$, take
+\[
+ F_{I,j}(u)=c_{str}-\widetilde b_{str}\ind_{\{u_4u_5\in E(H)\}},
+ \qquad
+ \widetilde b_{str}= b_{str}+u_I\ind_{\{s=r=1,\ t>1\}},
+\]
+where $u_I$ denotes the entry in column $u$ of row $I$, and
+unlisted $b_{str}$ are zero. Otherwise set $F_{I,j}(u)=0$.
+The extra three entries $121,131,141$ account for $u_I U$
+exactly once each time a vertex in $Y'_i$ sees one in
+$X_i\setminus(Y_i\cup C)$.
+
+\paragraph{Triangle term.}
+Require a triangle on positions $0,1,2$ and an edge $u_5u_6$
+with $u_5\in Y_2$ and $u_6\in Y_1$. With respect to this triangle
+put
+\[
+ d_i(x)=2\ind_{\{x\in Y_i\}}-\ind_{\{x\in X_i\}},\qquad
+ l(x)=8(d_1(x)+d_2(x))-5(\ind_{\{x\in Y_1\}}+\ind_{\{x\in Y_2\}}).
+\]
+On these requirements set
+\[
+ T(u)=1024\ind_{\{u_3\in Y_1,\ u_4\in Y_2,\ u_3u_4\notin E(H)\}}
+      -256d_1(u_3)d_2(u_4)+l(u_3)l(u_4).
+\]
+It is zero in all other cases. The requirement on positions $5,6$
+will just multiply a nonnegative sum by a nonnegative count.
+
+\paragraph{Quadratic terms.}
+A block in \texttt{checks/proof.json} is a list $[r,m,L,Q]$.
+Here $r\in\{1,3,5\}$, $k=(7-r)/2$, $m$ encodes the required
+graph on the first $r$ positions, $L$ is a lookup table indexed
+from zero and $Q$ is a symmetric integer matrix indexed from one.
+Encode a graph on an ordered list by taking one bit for each
+pair of positions $i<j$, in lexicographic order of $(i,j)$, the
+first pair giving the least significant bit. A set bit means an edge.
+
+If the $r$ roots induce the specified graph, form two lists, each
+beginning with the roots in order. Append to one the next $k$
+vertices and to the other the last $k$ vertices. Encode each list
+as above, omitting all pairs inside the roots and packing the
+remaining bits consecutively. For such an extension code $a$ let
+$z(a)$ be zero if $L[a]=0$ and otherwise the unit vector with
+index $|L[a]|$ multiplied by the sign of $L[a]$. For the two codes
+$a,b$ the block contributes $z(a)^{\mathsf T}Qz(b)$.
+
+\begin{lemma}\label{lem:cert}
+Let $A(u)$ be the sum of all the blocks just described, plus the
+following terms with the indicated integer weights.
+\[
+ \begin{array}{c|r@{\qquad}c|r}
+ \text{Term}&\text{Weight}&\text{Term}&\text{Weight}\\ \hline
+ F_{B,1}&5565227298197 & F_{B,3}&2696474176165\\
+ F_{C,1}&  98632158560 & F_{C,2}& 723288646160\\
+ T&19684234910358&&
+ \end{array}
+\]
+All block matrices are positive definite. For every seven-vertex
+graph $H$ containing no $K_5$ and not isomorphic to $K_2+C_5$,
+\begin{equation}\label{eq:finite}
+ \frac{e(H)}{42}+\frac{1}{2D\cdot7!}\sum_{u} A(u)
+     \le\frac{153}{500},
+\end{equation}
+where the sum includes all $7!$ orderings.
+\end{lemma}
+
+\begin{proof}[Finite verification]
+The file \texttt{checks/check.py} in \cite{data} verifies this lemma
+using only Python integer and rational arithmetic. It checks symmetry
+and positive leading minors by fraction-free elimination, with
+$886$ positive pivots in total. For the graph enumeration only, give
+the edge $ij$, $0\le i<j\le6$, bit number $\binom{j}{2}+i$.
+The program tabulates $A$ for all $2^{21}$ words and uses the
+following loop.
+\begin{enumerate}
+\item Visit the words in increasing order. For each previously
+unseen word, permute the vertices in all $7!$ ways, mark every
+resulting word as seen and sum its table entry with multiplicity.
+\item Skip a word if all ten edges on some five vertices are
+present. Also skip degree sequence $(4,4,4,4,4,6,6)$. Removing
+its two universal vertices leaves a simple two-regular graph on
+five vertices, necessarily a cycle.
+\item Compute the rational number on the left of~\eqref{eq:finite}
+and take the maximum.
+\end{enumerate}
+There are $1044$ orbits, $986$ without a $K_5$ and $985$ tested.
+The largest value occurs at word $507851$ and equals
+\[
+ \frac{478081446189}{1562500000000}
+ =\frac{153}{500}-\frac{43553811}{1562500000000}.
+\]
+An independent implementation, \texttt{checks/alternate.py} and
+\texttt{checks/sums.cpp}, uses rational $LDL^{\mathsf T}$ elimination
+and sums over permutations by successively extending the symmetric
+group on the first $i$ positions to that on $i+1$ positions. Each
+extension uses the identity and the transpositions of the new position
+with each of its predecessors. It gives the same maximum on the
+$2\,062\,592$ eligible labelled graphs.
+\end{proof}
+
+\section{Averaging and the upper bound}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose $u$ uniformly from the ordered lists of seven different
+vertices of $G$. Set $H=G[\{u_0,\ldots,u_6\}]$. Every term of
+$A$ is bounded independently of $n$. After fixing roots we may
+sample the remaining positions independently with replacement,
+at a cost $O(1/n)$ in any expectation, since repetitions have
+probability $O(1/n)$. Here the remaining positions are sampled
+outside the roots.
+
+For a quadratic term, condition on the roots. When they have
+the required graph, the two extension vectors are independent
+and identically distributed under the replacement rule, using
+the same edge tests even on repeated positions. If their mean is
+$v$, the conditional expectation is $v^{\mathsf T}Qv\ge0$.
+For $T$ fix the first three vertices. In the triangle case the sum
+over $u_3,u_4$ with replacement is precisely the left side
+of~\eqref{eq:signed}. The additional condition on $u_5,u_6$
+preserves the sign. Thus each of these terms has expectation
+at least $-O(1/n)$.
+
+For $F_{I,j}$ fix the first four vertices. Suppose that they give
+a good clique as in Lemma~\ref{lem:good}. Omitting $C$ in the
+remaining three positions, the sum is $m_j$ times the left side
+of~\eqref{eq:groups} minus $m_j$ times its two main terms on the
+right. By Lemma~\ref{lem:groups} this is bounded below by
+$-O((|C|+1)n^2)$. Restoring $C$ and removing repetitions costs
+at most the same order. Exceptional cliques have probability
+$O(\eta)$. We deduce a lower bound $-O(\eta)-O(1/n)$ on the
+expectation for each fixed $\eta$ and all sufficiently large $n$.
+Letting $\eta$ tend to zero gives $\mathbb E A(u)\ge-o(1)$.
+
+By Corollary~\ref{cor:ban} the exceptional graphs of
+Lemma~\ref{lem:cert} occur with probability $o(1)$. Averaging
+\eqref{eq:finite} and using uniform boundedness on those graphs
+gives
+\[
+ \frac{e(G)}{n(n-1)}
+  =\mathbb E\,\frac{e(H)}{42}
+  \le \frac{153}{500}-\frac{\mathbb E A(u)}{2D}+o(1)
+  \le \frac{153}{500}+o(1).
+\]
+The equality follows because each of the $21$ unordered pairs has
+edge probability $2e(G)/(n(n-1))$. This proves the theorem.
+\end{proof}
+
+\section{Reproducing the proof}
+
+The repository \cite{data} contains the matrices, lookup tables,
+weights and checks. To verify the finite steps, run the following
+from its root with Python 3.10 or later and a C++20 compiler
+supporting 128-bit integers.
+\begin{verbatim}
+c++ -O3 -std=c++20 checks/flowBCcheck.cpp -o groups
+./groups
+python3 -IB checks/check.py
+python3 -IB checks/alternate.py
+python3 -IB checks/controls.py
+\end{verbatim}
+The first program checks the sums for Lemma~\ref{lem:groups}.
+The next two verify Lemma~\ref{lem:cert} in different ways.
+The last program tests rejection of invalid input and a deliberately
+weakened certificate. Numerical semidefinite optimization with
+Clarabel helped find the coefficients. The proof uses the fixed
+integers above and in the certificate and requires no optimizer.
+
+\paragraph{Formal verification.}
+Lean 4.36.0 with Mathlib proves Theorem~\ref{thm:quarter} for
+arbitrary subsets, its specialization to the full sets and
+\eqref{eq:signed}. The file \texttt{formal/TriangleBound.lean}
+also states the full-set result directly in terms of a finite
+symmetric irreflexive relation, failure of five-colourability and
+five-colourability after each edge deletion. Subtraction of natural
+numbers encodes the positive parts. The four-clique arguments,
+the interpretation of the finite checks and the asymptotic
+deduction are written proofs. There is no Lean claim for
+Theorem~\ref{thm:main}.
+
+\paragraph{Credits.}
+Javi Lopez directed the project. OpenAI Codex (GPT-6) was used
+extensively for the research, proof development, computations,
+formalization, writing and separate critical reviews.
+No independent human verification is claimed.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{Bloom}
+T.~F.~Bloom, \href{https://www.erdosproblems.com/917}{Erd\H{o}s problem
+\#917}, accessed 24 December 2026.
+\bibitem{LMY}
+C.~Luo, J.~Ma and T.~Yang,
+\href{https://arxiv.org/abs/2301.01656}{On the maximum number of edges
+in $k$-critical graphs}, \emph{Combin. Probab. Comput.}
+\textbf{32} (2023), 900--911.
+\bibitem{Nistal}
+J.~Nistal,
+\href{https://github.com/n1stal/conjecture-lab/tree/main/papers/erdos-917-critical-graphs}{The maximum number of edges in critical graphs of chromatic
+number at least nine}, preprint, December 2026.
+\bibitem{Tosk}
+ToskElCalcetin, \ep{j5vwu9}, Erd\H os Problem a Day,
+problem 917, reviewed 23 December 2026.
+\bibitem{old}
+ToskElCalcetin, \ep{9b435q}, and J.~Lopez, \ep{j62bgp},
+Erd\H os Problem a Day, problem 917.
+\bibitem{Davis}
+C.~Davis, \href{https://github.com/1337isnot1337/solved-conjectures/blob/8e733bbc3936d8374820cef069f4a1e4ca0ed49c/research/erdos-917-six-critical/PROOF.md}{One dimension bound for all witness rectangles},
+\texttt{8e733bbc}, 11 December 2026. See also
+\href{https://github.com/1337isnot1337/solved-conjectures/issues/1387}{issue 1387}.
+\bibitem{Fox}
+J.~Fox, \href{https://arxiv.org/abs/1006.1300}{A new proof of the graph
+removal lemma}, \emph{Ann. of Math.} (2) \textbf{174} (2011), 561--579.
+\bibitem{data}
+J.~Lopez, \href{\repo}{An upper bound of 0.306 for six-critical
+graphs}, accompanying data, checks and Lean sources, December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

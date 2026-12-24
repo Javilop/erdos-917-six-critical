@@ -1,0 +1,48 @@
+name = "Erdos917"
+version = "1.0.0"
+defaultTargets = ["TriangleAudit"]
+moreLeanArgs = ["-j1", "-s65536", "-DwarningAsError=true"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Bridge"
+
+[[lean_lib]]
+name = "Critical"
+
+[[lean_lib]]
+name = "Column"
+
+[[lean_lib]]
+name = "Layers"
+
+[[lean_lib]]
+name = "Price"
+
+[[lean_lib]]
+name = "Half"
+
+[[lean_lib]]
+name = "Palette"
+
+[[lean_lib]]
+name = "Stripes"
+
+[[lean_lib]]
+name = "Totals"
+
+[[lean_lib]]
+name = "Quarter"
+
+[[lean_lib]]
+name = "TriangleSign"
+
+[[lean_lib]]
+name = "TriangleBound"
+
+[[lean_lib]]
+name = "TriangleAudit"
