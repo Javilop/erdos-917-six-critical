@@ -2,13 +2,25 @@
 
 **Javi Lopez · 24 December 2026**
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Exact certificate](checks/proof.json) · [Guide to each certificate term](CHECKING.md) · [Lean statement](formal/TriangleBound.lean) · [Checks](https://github.com/Javilop/erdos-917-six-critical/actions)
+[Paper](paper.pdf) · [TeX](paper.tex) · [Exact certificate](checks/proof.json) · [Guide to each certificate term](CHECKING.md) · [Triangles](formal/TriangleBound.lean) · [Four-cliques](FOUR.md) · [Averaging](SECTION5.md) · [Checks](https://github.com/Javilop/erdos-917-six-critical/actions)
 
 The [original question, part (ii)](https://www.erdosproblems.com/917) asks whether the largest edge count satisfies $f_6(n)\sim n^2/4$. We obtain
 
 $$\limsup_{n\to\infty} f_6(n)/n^2\le 153/500 = 0.306.$$
 
 This is a partial result. The gap to $1/4$ remains open. The graph must have chromatic number six and admit a five-colouring after deleting any edge. Isolated vertices are allowed.
+
+## Where to start with the extended formal proof
+
+The final [Lean statement for Mathlib graphs](formal/SevenGraph.lean#L137) gives the bound above under four finite numerical hypotheses. The proof derives the asymptotic statements from the graph assumptions. The companion programs check the four finite inputs independently of the Lean kernel.
+
+| Part of the argument | Proof and checks |
+| --- | --- |
+| Lemma 5 and Corollary 7 | [Typical cliques and the two negligible exceptions](formal/FourTypical.lean#L113) |
+| The two injections and the forcing step of Lemma 8 | [First injection](formal/FourSurplus.lean#L45), [second injection](formal/FourParents.lean#L153), [forced colours](formal/FourForce.lean#L87) and [the reductions to two group tables](FOUR.md) |
+| Section 5 | [Both sampling conventions](formal/SevenMeans.lean), [limiting argument](formal/SevenTheorem.lean#L38) and [the four numerical inputs](SECTION5.md) |
+
+The two group signs, the rational factorizations of 57 matrices and the seven-vertex integer inequality enter the Lean proof as hypotheses. See [the certificate guide](CHECKING.md) for the comparison with the article. The exact maximum from the enumeration also gives a [slightly sharper coefficient](SECTION5.md) under the corresponding stronger integer inequality.
 
 ## Guide for checking the proof
 
@@ -47,7 +59,7 @@ Python uses arbitrary precision for the primary certificate check. The group pro
 
 To rebuild the article in a temporary directory, run `bash checks/build.sh` with Poppler and either Tectonic or a TeX Live installation with pdfLaTeX, the extra LaTeX packages and Latin Modern fonts. The workflow checks both the supplied and rebuilt PDFs.
 
-## Lean coverage
+## Lean proofs and reproduction
 
 [The direct statement](formal/TriangleBound.lean#L12) needs only a finite symmetric loopless relation, the two colouring assumptions and a triangle. [The subset theorem](formal/Quarter.lean#L95) and [the signed inequality](formal/TriangleSign.lean#L39) use the bundled definitions in [Critical.lean](formal/Critical.lean). Natural subtraction implements positive parts.
 
@@ -63,14 +75,16 @@ With Lean 4.36.0 available on the path, run from the root of a fresh checkout.
 
 ```sh
 cd formal
-lake exe cache get $(awk '$1 == "public" && $2 == "import" && $3 ~ /^Mathlib\./ {print $3}' *.lean | sort -u)
-lake build
+lake exe cache get $(awk '$1 == "public" && $2 == "import" && $3 ~ /^Mathlib\./ {print $3}; $1 == "import" && $2 ~ /^Mathlib\./ {print $2}' *.lean | sort -u)
+lake build TriangleAudit FourAudit
 bash check.sh
+bash check-four.sh
+bash check-seven.sh
 ```
 
-The check includes a fresh kernel replay of `TriangleBound` with its dependencies. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. Rejection of an altered statement tests the match to the intended statement. It does not show the altered statement is false.
+The checks include fresh kernel replays of `TriangleBound`, `FourBound` and `SevenGraph` with their dependencies. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. Rejection of an altered statement tests the match to the intended statement. It does not show the altered statement is false.
 
-**The global theorem includes written mathematics.** The four-clique lemmas, reduction to two finite checks and asymptotic averaging are proved in the article. Lean covers the triangle theorem and its signed form. The exact computations are separate from Lean.
+The [four-clique guide](FOUR.md) lists the new reduction steps and their controls. The [Section 5 guide](SECTION5.md) documents how the certificate data are regenerated and checked against the original JSON, and how the limit follows from the numerical premises.
 
 ## Authorship and reuse
 

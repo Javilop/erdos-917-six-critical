@@ -46,3 +46,66 @@ name = "TriangleBound"
 
 [[lean_lib]]
 name = "TriangleAudit"
+
+[[lean_lib]]
+name = "FourClique"
+
+[[lean_lib]]
+name = "FourParents"
+
+[[lean_lib]]
+name = "FourGroups"
+
+[[lean_lib]]
+name = "FourForce"
+
+[[lean_lib]]
+name = "FourSurplus"
+
+[[lean_lib]]
+name = "FourSeats"
+
+[[lean_lib]]
+name = "FourPayment"
+
+[[lean_lib]]
+name = "FourRows"
+
+[[lean_lib]]
+name = "FourShape"
+
+[[lean_lib]]
+name = "FourEncoding"
+
+[[lean_lib]]
+name = "FourAggregate"
+
+[[lean_lib]]
+name = "FourScore"
+
+[[lean_lib]]
+name = "FourDirect"
+
+[[lean_lib]]
+name = "FourBan"
+
+[[lean_lib]]
+name = "FourSparse"
+
+[[lean_lib]]
+name = "FourMatching"
+
+[[lean_lib]]
+name = "FourRemoval"
+
+[[lean_lib]]
+name = "FourPositions"
+
+[[lean_lib]]
+name = "FourTypical"
+
+[[lean_lib]]
+name = "FourBound"
+
+[[lean_lib]]
+name = "FourAudit"

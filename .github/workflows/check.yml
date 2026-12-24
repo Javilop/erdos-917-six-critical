@@ -59,3 +59,30 @@ jobs:
           name: lean-logs
           path: formal/logs/*.txt
           if-no-files-found: warn
+  supplementary:
+    name: Four-clique reductions, finite checks, averaging and limsup
+    runs-on: ubuntu-24.04
+    timeout-minutes: 160
+    env:
+      LEAN_NUM_THREADS: 2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: sha256sum --check SHA256SUMS
+      - run: bash formal/ci/install-lean.sh
+      - working-directory: formal
+        run: |
+          set -euo pipefail
+          lean --version | grep -F 'version 4.36.0'
+          lake exe cache get $(awk '$1 == "public" && $2 == "import" && $3 ~ /^Mathlib\./ {print $3}; $1 == "import" && $2 ~ /^Mathlib\./ {print $2}' *.lean | sort -u)
+          mkdir -p logs
+          lake build FourAudit 2>&1 | tee logs/four-build.txt
+          bash check-four.sh
+          bash check-seven.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: lean-supplement-logs
+          path: formal/logs/*.txt
+          if-no-files-found: warn
