@@ -2,7 +2,7 @@
 
 **Javi Lopez · 24 December 2026**
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Exact certificate](checks/proof.json) · [Lean statement](formal/TriangleBound.lean) · [Checks](https://github.com/Javilop/erdos-917-six-critical/actions)
+[Paper](paper.pdf) · [TeX](paper.tex) · [Exact certificate](checks/proof.json) · [Guide to each certificate term](CHECKING.md) · [Lean statement](formal/TriangleBound.lean) · [Checks](https://github.com/Javilop/erdos-917-six-critical/actions)
 
 The [original question, part (ii)](https://www.erdosproblems.com/917) asks whether the largest edge count satisfies $f_6(n)\sim n^2/4$. We obtain
 
@@ -19,6 +19,8 @@ This is a partial result. The gap to $1/4$ remains open. The graph must have chr
 * The edge term is $e(H)/42$ for a sample of seven vertices. Its expectation is $e(G)/(n(n-1))$. All the other terms have nonnegative lower limiting expectation, and the two discarded configurations have probability tending to zero.
 
 Our earlier [bound below one third](https://erdosproblemaday.com/submission/j62bgp) used a different argument. The new proof does not depend on that submission.
+
+[The correspondence table](CHECKING.md) matches every term in the certificate to its displayed inequality. It explains how the pivot and injection arguments of Lemma 8 lead to the group costs. Two extra checks compare the formulas with both evaluators.
 
 ## Reproduce the finite computations
 

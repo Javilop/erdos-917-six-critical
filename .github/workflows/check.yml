@@ -29,6 +29,10 @@ jobs:
           python3 -IB checks/check.py
           python3 -IB checks/alternate.py
       - run: python3 -IB checks/controls.py
+      - name: Match the printed inequalities to the certificate and group costs
+        run: |
+          python3 -IB checks/trace_terms.py
+          python3 -IB checks/trace_groups.py
   formal:
     name: Triangle theorem in Lean, axiom checks and fresh replay
     runs-on: ubuntu-24.04
